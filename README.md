@@ -225,7 +225,7 @@ src/
 
 ### Task Details Modal
 
-![Task Details Modal](./screenshots/task-modal.png)
+![Task Details Modal](./screenshots/task-details.png)
 
 ### Calendar
 
