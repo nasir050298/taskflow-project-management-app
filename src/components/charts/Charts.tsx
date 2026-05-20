@@ -1,0 +1,6 @@
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
+import { chartData, tasks, users } from '../../data/mockData';
+const COLORS=['#2563eb','#06b6d4','#f59e0b','#ef4444','#10b981'];
+export function WeeklyChart(){return <ResponsiveContainer width="100%" height={260}><LineChart data={chartData}><XAxis dataKey="name"/><YAxis/><Tooltip/><Line type="monotone" dataKey="completed" stroke="#2563eb" strokeWidth={3}/><Line type="monotone" dataKey="created" stroke="#06b6d4" strokeWidth={3}/></LineChart></ResponsiveContainer>}
+export function StatusChart(){const data=['Backlog','To Do','In Progress','Review','Done'].map(s=>({name:s,value:tasks.filter(t=>t.status===s).length}));return <ResponsiveContainer width="100%" height={260}><PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90}>{data.map((_,i)=><Cell key={i} fill={COLORS[i]}/>)}</Pie><Tooltip/></PieChart></ResponsiveContainer>}
+export function WorkloadChart(){const data=users.map(u=>({name:u.name.split(' ')[0],tasks:u.assignedTaskCount}));return <ResponsiveContainer width="100%" height={260}><BarChart data={data}><XAxis dataKey="name"/><YAxis/><Tooltip/><Bar dataKey="tasks" fill="#2563eb" radius={[8,8,0,0]}/></BarChart></ResponsiveContainer>}
